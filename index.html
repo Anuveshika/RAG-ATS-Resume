@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ATS Resume Copilot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    textarea, input[type="file"], button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .score-box {
+      display: flex;
+      gap: 20px;
+    }
+
+    .card {
+      flex: 1;
+      background: #eef2ff;
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    .bullet {
+      background: #f1f5f9;
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    .loading {
+      color: #555;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Resume ATS Checker</h1>
+
+<div class="container">
+
+  <!-- INPUT -->
+  <div class="section">
+    <label class="label">Job Description</label>
+    <textarea id="jd" rows="6" placeholder="Paste job description here..."></textarea>
+
+    <label class="label">Upload Resume (PDF / DOCX)</label>
+    <input type="file" id="resume" accept=".pdf,.docx" />
+
+    <button onclick="runATS()">Analyze Resume</button>
+  </div>
+
+  <!-- SCORE -->
+  <div class="section">
+    <h2>ATS Score</h2>
+    <div id="score" class="loading">Waiting for analysis...</div>
+  </div>
+
+  <!-- BREAKDOWN -->
+  <div class="section">
+    <h2>Score Breakdown</h2>
+    <div class="score-box">
+      <div class="card" id="keyword"></div>
+      <div class="card" id="semantic"></div>
+      <div class="card" id="experience"></div>
+      <div class="card" id="sections"></div>
+    </div>
+  </div>
+
+  <!-- REWRITE -->
+  <div class="section">
+    <h2>LLM Resume Rewrite (RAG)</h2>
+    <div id="rewrite" class="loading">No rewrite generated yet.</div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
